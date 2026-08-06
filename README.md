@@ -1,50 +1,64 @@
-<h1 align="center">Hi 👋, I'm Furkan</h1>
-<h3 align="center">Senior Frontend Developer | React & TypeScript | AI-Assisted DevX</h3>
+# Hi there, I'm Furkan Köseoğlu 👋
 
-<p align="center">
-  <em>"I take a pragmatic approach to frontend development. My goal is not just to write code, but to engineer sustainable solutions that balance performance, maintainability, and developer experience."</em>
-</p>
+### Senior Frontend Engineer | React, Next.js & TypeScript
 
-<p align="center">
-<a href="https://linkedin.com/in/frknkoseoglu" target="blank"><img align="center" src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="frknkoseoglu" /></a>
-<a href="https://twitter.com/frknkoseoglu" target="blank"><img align="center" src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="frknkoseoglu" /></a>
-<a href="mailto:info@furkankoseoglu.com"><img align="center" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="info@furkankoseoglu.com" /></a>
-</p>
+Senior Frontend Engineer with 7+ years of experience specializing in high-traffic web platforms, performance optimization, and cross-platform desktop/mobile engineering. Currently building independent products and open-source software with a focus on React 19, Next.js 15, TypeScript, C++ Native Addons (Electron), and AI-assisted engineering workflows.
 
 ---
 
-### 🚀 About Me
+### 🌐 Connect with Me
 
-I am a **Senior Frontend Developer** with approximately 8 years of experience building scalable web and mobile applications. I specialize in modern JavaScript/TypeScript ecosystems and highly value deterministic testing and AI-driven workflows.
-
-* **Modern Stack:** Architecting applications using React, React Native, TypeScript, Tailwind CSS, Vite, and Expo.
-* **Quality & Testing:** Advocating for rigorous E2E testing standards, utilizing Playwright for deterministic execution and strict selector policies (data-testids).
-* **Workflow Automation & AI:** Actively leveraging agentic AI tools (Cursor, Claude Code, MCP servers) to accelerate development cycles and reduce technical debt.
-
-- 🌱 I’m currently focusing on **Expo/Supabase** integrations and expanding my open-source contributions.
-- 👨‍💻 All of my projects are available at [furkankoseoglu.com](https://furkankoseoglu.com/#portfolio)
-- 💬 Ask me about **React Architecture, Playwright E2E Testing, and integrating agentic AI into development workflows.**
+[![Website](https://img.shields.io/badge/Website-furkankoseoglu.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://furkankoseoglu.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-frknkoseoglu-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/frknkoseoglu/)
+[![Email](https://img.shields.io/badge/Email-info%40furkankoseoglu.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:info@furkankoseoglu.com)
 
 ---
 
-### 🛠 Languages and Tools
+### 🚀 Featured Projects
 
+#### 🎬 [WebFramePlayer](https://github.com/FrknKoseoglu/webframeplayer)
+*Open-Source Cross-Platform Media Player*
+- Hybrid video playback engine combining a modern web UI with custom C++ Native MPV bindings (`node-addon-api` / `libmpv`) inside Electron for hardware-accelerated, ultra-low-latency video playback.
+- 100% client-side architecture with zero server-side media processing, in-memory search indexing, and EPG caching for large playlists.
+- 🔗 **Website:** [webframeplayer.com](https://www.webframeplayer.com/)
+
+#### 📈 [PhinTech Trading Platform](https://github.com/FrknKoseoglu/phintech-web-concept)
+*Real-Time FinTech Market Data Concept*
+- Resilient market data architecture featuring fallback providers, retry policies, and a three-layer caching strategy to manage API rate limits and outages.
+- Real-time chart rendering via WebSockets and Lightweight Charts with 90%+ test coverage using Vitest.
+- 🔗 **Live Demo:** [phintech.furkankoseoglu.com](http://phintech.furkankoseoglu.com/)
+
+#### ⚖️ [Hakkımne.com](https://github.com/FrknKoseoglu/hakkimne)
+*Financial & Legal Calculation SaaS Engine*
+- High-performance legal and financial calculation platform built with Next.js App Router, TypeScript, PostgreSQL, and Prisma ORM.
+- Multi-tier server-side caching and dynamic revalidation reducing API response times below 300 ms.
+- 🔗 **Website:** [hakkimne.com](http://hakkimne.com)
+
+#### 🏋️ **FokusApp**
+*Cross-Platform Fitness Ecosystem*
+- Offline-first application for iOS, Android, and Web using React Native, Expo, and Zustand; data secured via Supabase Row-Level Security (RLS).
+- Automated PR reviews and Acceptance Criteria verification using LLM workflows, supported by 1,800+ unit (Jest) and E2E (Playwright) test scenarios in GitHub Actions CI/CD.
+
+---
+
+### 🛠️ Tech Stack & Skills
+
+- **Core & Web:** React 19, Next.js 15 (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS
+- **Mobile & Desktop:** React Native, Expo, Electron, C++ Native Addons (node-addon-api / libmpv)
+- **State & Backend:** Zustand, TanStack Query, Supabase (RLS, Edge Functions), PostgreSQL, Prisma ORM, WebSockets, REST APIs
+- **Testing & QA:** Vitest, Jest, Playwright E2E, React Testing Library, TDD
+- **AI & DevOps:** AI Agent Workflows (LLMs), GitHub Actions CI/CD, Docker, Git Flow
+
+---
+
+### 📊 GitHub Activity
+
+[![GitHub Followers](https://img.shields.io/github/followers/FrknKoseoglu?style=for-the-badge&logo=github&color=2ea44f)](https://github.com/FrknKoseoglu)
+[![GitHub Stars](https://img.shields.io/github/stars/FrknKoseoglu/webframeplayer?style=for-the-badge&logo=github&color=gold&label=WebFramePlayer%20Stars)](https://github.com/FrknKoseoglu/webframeplayer)
+[![GitHub Commit Activity](https://img.shields.io/badge/Contributions-Active%20%26%20Open%20Source-brightgreen?style=for-the-badge&logo=github)](https://github.com/FrknKoseoglu)
+
+<!-- Alternatif Kesintisiz Stats Servisi -->
 <p align="left">
-  <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a>
-  <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a>
-  <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="tailwind" width="40" height="40"/> </a>
-  <a href="https://vitejs.dev/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg" alt="vite" width="40" height="40"/> </a>
-  <a href="https://playwright.dev/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/playwright/playwright-original.svg" alt="playwright" width="40" height="40"/> </a>
+  <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=FrknKoseoglu&show_icons=true&theme=dark" alt="Furkan's GitHub Stats" width="48%" />
+  <img src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=FrknKoseoglu&layout=compact&theme=dark" alt="Top Languages" width="48%" />
 </p>
-
----
-
-### 🏆 Featured Projects
-
-| Project | Description | Link |
-| :--- | :--- | :--- |
-| **Hakkımn'e** | Labor law calculators (severance/notice pay) built with an LLM-friendly architecture. | [hakkimne.com](https://hakkimne.com/) |
-| **Web Frame Player** | An open-source frame player implementation. | [webframeplayer.com](https://webframeplayer.com/) |
-| **Phintech** | Financial technology web interface and integration. | [Visit Site](http://phintech.furkankoseoglu.com/) |
-
----
