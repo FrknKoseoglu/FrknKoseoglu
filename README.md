@@ -1,18 +1,17 @@
-<!-- Banner -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:2563eb&height=200&section=header&text=Furkan%20K%C3%B6seo%C4%9Flu&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Software%20Engineer%20%C2%B7%20AI-Assisted%20Engineering&descAlignY=58&descSize=18" alt="Furkan Köseoğlu" width="100%" />
-</p>
-
 <p align="center">
   <a href="https://www.furkankoseoglu.com">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2563EB&center=true&vCenter=true&width=640&lines=Frontend+k%C3%B6kenli+yaz%C4%B1l%C4%B1m+m%C3%BChendisi;AI+ajanlar%C4%B1%2C+otomasyon+ve+geli%C5%9Ftirici+ara%C3%A7lar%C4%B1;React+%C2%B7+Next.js+%C2%B7+TypeScript+%C2%B7+React+Native;Ev+sunucusu%2C+self-hosted+servisler+ve+bol+deney" alt="Typing SVG" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-a-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-a-light.svg" />
+    <img src="./assets/header-a-light.svg" alt="Furkan Köseoğlu — Software Engineer" width="100%" />
+  </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://www.furkankoseoglu.com"><img src="https://img.shields.io/badge/furkankoseoglu.com-0f172a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/Blog-2563eb?style=for-the-badge&logo=hashnode&logoColor=white" alt="Blog" /></a>
-  <a href="https://www.furkankoseoglu.com/podcast.xml"><img src="https://img.shields.io/badge/Podcast-8b5cf6?style=for-the-badge&logo=podcastindex&logoColor=white" alt="Podcast" /></a>
+  <a href="https://www.furkankoseoglu.com"><img src="https://img.shields.io/badge/furkankoseoglu.com-1b1c19?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
+  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/Blog-a13f18?style=for-the-badge&logo=hashnode&logoColor=white" alt="Blog" /></a>
+  <a href="https://www.furkankoseoglu.com/podcast.xml"><img src="https://img.shields.io/badge/Podcast-d97746?style=for-the-badge&logo=podcastindex&logoColor=white" alt="Podcast" /></a>
   <a href="https://www.linkedin.com/in/frknkoseoglu/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://x.com/frknkoseoglu"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
   <a href="mailto:info@furkankoseoglu.com"><img src="https://img.shields.io/badge/E--posta-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="E-posta" /></a>
@@ -27,6 +26,14 @@
 - 🤖 Gerçek projelerde AI ajanlarıyla neyin işe yarayıp neyin takıldığını deneyip [blogda](https://www.furkankoseoglu.com/blog) yazıyorum.
 - 🏠 Evdeki sunucumda Docker servislerini, IoT cihazlarını ve ajanları tek bir kontrol merkezinden yönetiyorum.
 - 🎧 Yazılarımın sesli hâllerini [podcast akışında](https://www.furkankoseoglu.com/podcast.xml) yayınlıyorum.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-b-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-b-light.svg" />
+    <img src="./assets/header-b-light.svg" alt="Terminal: whoami, odak alanları ve sayılar" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -86,6 +93,16 @@
 
 ## ✍️ Son Blog Yazıları
 
+<p align="center">
+  <a href="https://www.furkankoseoglu.com/blog">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/anim-f-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/anim-f-light.svg" />
+    <img src="./assets/anim-f-light.svg" alt="Yayın günlüğü: son blog yazıları" width="100%" />
+  </picture>
+  </a>
+</p>
+
 <!-- BLOG-POST-LIST:START -->
 - [Sonunda Gerçekten Sildim: 260 Bin Satırlık Ajan Düzeneğini Sökmek](https://www.furkankoseoglu.com/blog/sonunda-gercekten-sildim-ajan-duzenegini-sokmek)
 - [Kokpit: Ev Sunucumu, IoT Cihazlarımı, Docker Servislerimi ve Ajanlarımı Yönettiğim Kontrol Merkezi](https://www.furkankoseoglu.com/blog/kokpit-ev-sunucumu-iot-cihazlarimi-docker-servislerimi-ve-ajanlarimi-yonettigim-kontrol-merkezi)
@@ -95,7 +112,7 @@
 <!-- BLOG-POST-LIST:END -->
 
 <p>
-  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/T%C3%BCm%20yaz%C4%B1lar-2563eb?style=flat-square&logo=readdotcv&logoColor=white" alt="Tüm yazılar" /></a>
+  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/T%C3%BCm%20yaz%C4%B1lar-a13f18?style=flat-square&logo=readdotcv&logoColor=white" alt="Tüm yazılar" /></a>
   <a href="https://www.furkankoseoglu.com/feed.xml"><img src="https://img.shields.io/badge/RSS-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
 </p>
 
@@ -120,24 +137,30 @@
 
 ---
 
-## 📊 GitHub İstatistikleri
-
-<p align="center">
-  <img src="./profile-summary-card-output/github_dark/0-profile-details.svg" alt="Profil detayları" width="100%" />
-</p>
-<p align="center">
-  <img src="./profile-summary-card-output/github_dark/1-repos-per-language.svg" alt="Dillere göre repolar" width="32%" />
-  <img src="./profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="En çok commit edilen diller" width="32%" />
-  <img src="./profile-summary-card-output/github_dark/3-stats.svg" alt="İstatistikler" width="32%" />
-</p>
+## 📊 Kokpit
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FrknKoseoglu/FrknKoseoglu/output/github-snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/FrknKoseoglu/FrknKoseoglu/output/github-snake.svg" alt="Katkı yılanı" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-c-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-c-light.svg" />
+    <img src="./assets/header-c-light.svg" alt="Kokpit: yazılar, projeler, katkılar ve podcast" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563eb,100:0f172a&height=100&section=footer" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/anim-d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/anim-d-light.svg" />
+    <img src="./assets/anim-d-light.svg" alt="Son 12 ayın haftalık katkı grafiği" width="100%" />
+  </picture>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/anim-e-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/anim-e-light.svg" />
+    <img src="./assets/anim-e-light.svg" alt="Son 12 ayın günlük katkı takvimi" width="100%" />
+  </picture>
+</p>
+
+<p align="center"><sub>Görseller her gün GitHub Actions ile yeniden üretilir.</sub></p>
