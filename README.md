@@ -7,6 +7,15 @@
 </p>
 
 <!-- NAV:START -->
+<p align="center">
+  <a href="https://www.furkankoseoglu.com/blog"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-blog-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-blog-light.svg" /><img src="./assets/nav-blog-light.svg" alt="Blog" /></picture></a>
+  <a href="https://www.furkankoseoglu.com/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-projeler-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-projeler-light.svg" /><img src="./assets/nav-projeler-light.svg" alt="Projeler" /></picture></a>
+  <a href="https://www.furkankoseoglu.com/podcast"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-podcast-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-podcast-light.svg" /><img src="./assets/nav-podcast-light.svg" alt="Podcast" /></picture></a>
+  <a href="https://www.furkankoseoglu.com/about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-hakkimda-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-hakkimda-light.svg" /><img src="./assets/nav-hakkimda-light.svg" alt="Hakkımda" /></picture></a>
+  <a href="https://www.linkedin.com/in/frknkoseoglu/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-linkedin-light.svg" /><img src="./assets/nav-linkedin-light.svg" alt="LinkedIn" /></picture></a>
+  <a href="https://x.com/frknkoseoglu"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-x-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-x-light.svg" /><img src="./assets/nav-x-light.svg" alt="X" /></picture></a>
+  <a href="mailto:info@furkankoseoglu.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-eposta-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-eposta-light.svg" /><img src="./assets/nav-eposta-light.svg" alt="E-posta" /></picture></a>
+</p>
 <!-- NAV:END -->
 
 ---
@@ -69,6 +78,9 @@
 ## 🤝 Katkıda Bulunduğum Repolar
 
 <!-- CONTRIBUTIONS:START -->
+<p align="center">
+<a href="https://github.com/berkpekatik/MapControl"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/repo-1-light.svg" /><img src="./assets/repo-1-light.svg" alt="berkpekatik/MapControl" width="49%" /></picture></a>
+</p>
 <!-- CONTRIBUTIONS:END -->
 
 ---
@@ -76,6 +88,17 @@
 ## ✍️ Son Blog Yazıları
 
 <!-- BLOG:START -->
+<p align="center">
+<a href="https://www.furkankoseoglu.com/blog/sonunda-gercekten-sildim-ajan-duzenegini-sokmek"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/post-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/post-1-light.svg" /><img src="./assets/post-1-light.svg" alt="Sonunda Gerçekten Sildim: 260 Bin Satırlık Ajan Düzeneğini Sökmek" width="100%" /></picture></a><br/>
+<a href="https://www.furkankoseoglu.com/blog/kokpit-ev-sunucumu-iot-cihazlarimi-docker-servislerimi-ve-ajanlarimi-yonettigim-kontrol-merkezi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/post-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/post-2-light.svg" /><img src="./assets/post-2-light.svg" alt="Kokpit: Ev Sunucumu, IoT Cihazlarımı, Docker Servislerimi ve Ajanlarımı Yönettiğim Kontrol Merkezi" width="100%" /></picture></a><br/>
+<a href="https://www.furkankoseoglu.com/blog/ai-ajanlari-gelisirken-ben-hl-onlar-icin-altyapi-gelistiriyordum"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/post-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/post-3-light.svg" /><img src="./assets/post-3-light.svg" alt="AI Ajanları Gelişirken Ben Hâlâ Onlar İçin Altyapı Geliştiriyordum" width="100%" /></picture></a><br/>
+<a href="https://www.furkankoseoglu.com/blog/ai-ajanlarina-ayni-isi-her-seferinde-yeniden-yaptirmayi-biraktim"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/post-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/post-4-light.svg" /><img src="./assets/post-4-light.svg" alt="AI Ajanlarına Aynı İşi Her Seferinde Yeniden Yaptırmayı Bıraktım" width="100%" /></picture></a><br/>
+<a href="https://www.furkankoseoglu.com/blog/ai-coding-agentlarla-calisirken-git-worktreeleri-neden-standartlastirdim"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/post-5-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/post-5-light.svg" /><img src="./assets/post-5-light.svg" alt="AI Coding Agentlarla Çalışırken Git Worktree&#x27;leri Neden Standartlaştırdım?" width="100%" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.furkankoseoglu.com/blog"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-tum-yazilar-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-tum-yazilar-light.svg" /><img src="./assets/nav-tum-yazilar-light.svg" alt="Tüm yazılar" /></picture></a>
+</p>
 <!-- BLOG:END -->
 
 ---
