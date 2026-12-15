@@ -77,7 +77,9 @@
 ## 🤝 Katkıda Bulunduğum Repolar
 
 <!-- CONTRIBUTIONS:START -->
-_Liste GitHub Actions ile otomatik oluşturuluyor._
+| Repo | Açıklama | ⭐ | Merge edilen PR |
+| --- | --- | --- | --- |
+| [berkpekatik/MapControl](https://github.com/berkpekatik/MapControl) |  | 22 | [1](https://github.com/berkpekatik/MapControl/pulls?q=is%3Apr+is%3Amerged+author%3AFrknKoseoglu) |
 <!-- CONTRIBUTIONS:END -->
 
 ---
