@@ -2,10 +2,10 @@ name: Profil istatistikleri ve katkı yılanı
 
 on:
   schedule:
-    - cron: "0 0 * * *" # her gün 03:00 (TR)
+    - cron: "0 0 * * *" # her gün 03:00 (TR); dosya değişince de çalışır
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
     paths: [".github/workflows/profile-stats.yml"]
 
 permissions:
