@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""README görsellerini üretir: başlıklar (A/B/C) ve aktivite kartları (D/E/F).
-Kullanım: python3 cards.py data.json feed.xml assets/
-data.json: GitHub GraphQL katkı verisi, feed.xml: furkankoseoglu.com RSS."""
+"""README görsellerini üretir ve README'deki dinamik blokları günceller.
+Kullanım: python3 cards.py data.json feed.xml contrib.json assets/ [README.md]
+data.json: GitHub GraphQL katkı verisi, feed.xml: furkankoseoglu.com RSS,
+contrib.json: katkıda bulunulan repolar (contributions.js çıktısı)."""
 import json, sys, html, os, email.utils
 import xml.etree.ElementTree as ET
-DATA, FEED, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+DATA, FEED, CONTRIB_F, OUT = sys.argv[1:5]
+README = sys.argv[5] if len(sys.argv) > 5 else None
+CONTRIB = json.load(open(CONTRIB_F))
 os.makedirs(OUT, exist_ok=True)
 d = json.load(open(DATA))['user']
 cal = d['contributionsCollection']['contributionCalendar']
@@ -17,7 +20,7 @@ def _date(it):
     t = email.utils.parsedate_to_datetime(it.findtext('pubDate'))
     return f"{t.day:02d} {TRM[t.month-1]}"
 POST_COUNT = len(items)
-POSTS = [(_date(it), it.findtext('title').strip()) for it in items[:5]]
+POSTS = [(_date(it), it.findtext('title').strip(), it.findtext('link').strip()) for it in items[:5]]
 fmt = lambda n: f"{n:,}".replace(",", ".")
 SERIF = "Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif"
 MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -42,62 +45,22 @@ def svg(w,h,t,body,style=''):
 {body}
 </svg>'''
 
+STATEMENT = "Yapay zekâyla yazılım geliştirmenin yollarını keşfediyorum."
+
 def header_a(t):
     b = f'''
 <g class="fade" style="animation-delay:.1s">
   <circle cx="48" cy="56" r="4" fill="{t['acc']}" style="animation:pulse 2s ease-in-out infinite"/>
   <text x="62" y="61" class="mono" font-size="13" letter-spacing="1.5" fill="{t['acc']}" font-weight="600">SOFTWARE ENGINEER</text>
-  <text x="222" y="61" class="sans" font-size="14" fill="{t['mute']}">·  frontend mühendisliği · ai destekli geliştirme · araçlar</text>
   <text x="952" y="61" text-anchor="end" class="mono" font-size="13" fill="{t['mute']}">İstanbul / Remote</text>
 </g>
 <clipPath id="reveal"><rect x="0" y="0" width="0" height="300"><animate attributeName="width" from="0" to="1000" begin=".4s" dur="1.4s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect></clipPath>
 <text x="44" y="150" class="serif" font-size="76" fill="{t['fg']}" letter-spacing="-1.5" clip-path="url(#reveal)">Furkan Köseoğlu</text>
 <line x1="48" y1="178" x2="952" y2="178" stroke="{t['line']}" stroke-width="1" stroke-dasharray="904" stroke-dashoffset="904" style="animation:draw 1.2s ease 1.2s forwards"/>
 <g class="fade" style="animation-delay:1.7s">
-  <text x="48" y="222" class="serif" font-size="27" font-style="italic" fill="{t['acc']}">Ürünler ve onları daha iyi inşa etmenin yollarını geliştiriyorum.</text>
-  <rect x="772" y="202" width="2" height="26" fill="{t['acc']}" style="animation:blink 1s step-end infinite 2.5s"/>
-</g>
-<g class="fade mono" style="animation-delay:2.2s" font-size="13" fill="{t['fg']}">
-  <rect x="48" y="246" width="92" height="30" rx="5" fill="{t['panel']}" stroke="{t['line']}"/><text x="62" y="266">blog <tspan fill="{t['acc']}" font-weight="700">→</tspan></text>
-  <rect x="150" y="246" width="116" height="30" rx="5" fill="{t['panel']}" stroke="{t['line']}"/><text x="164" y="266">projeler <tspan fill="{t['acc']}" font-weight="700">→</tspan></text>
-  <rect x="276" y="246" width="108" height="30" rx="5" fill="{t['panel']}" stroke="{t['line']}"/><text x="290" y="266">podcast <tspan fill="{t['acc']}" font-weight="700">→</tspan></text>
-  <rect x="394" y="246" width="120" height="30" rx="5" fill="{t['panel']}" stroke="{t['line']}"/><text x="408" y="266">hakkımda <tspan fill="{t['acc']}" font-weight="700">→</tspan></text>
+  <text x="48" y="222" class="serif" font-size="27" font-style="italic" fill="{t['acc']}">{e(STATEMENT)}<tspan dx="6" font-style="normal" font-weight="300" style="animation:blink 1s step-end infinite 2.5s">|</tspan></text>
 </g>'''
-    return svg(1000,300,t,b)
-
-def header_b(t):
-    lines = [
-     ('cmd','whoami'),
-     ('big','Furkan Köseoğlu'),
-     ('out','yazılım mühendisi · frontend kökenli · İstanbul / Remote'),
-     ('cmd','cat odak.txt'),
-     ('out','ai destekli mühendislik · kodlama ajanları · otomasyon · geliştirici araçları'),
-     ('cmd','ls ~/blog | wc -l   &&   gh katki --son-12-ay'),
-     ('out',f'{POST_COUNT} yazı   ·   {fmt(TOTAL)} katkı'),
-    ]
-    y=92; delay=.3; out=[]
-    for i,(k,s) in enumerate(lines):
-        n=len(s)
-        if k=='cmd':
-            dur=max(.4,n*.035)
-            out.append(f'''<clipPath id="c{i}"><rect x="64" y="{y-18}" width="0" height="26"><animate attributeName="width" to="{n*9.2+30}" begin="{delay:.2f}s" dur="{dur:.2f}s" fill="freeze" calcMode="discrete" values="{';'.join(str(int(j*9.2+30)) for j in range(0,n+1))}"/></rect></clipPath>
-<text x="40" y="{y}" class="mono" font-size="15" fill="{t['acc2']}" opacity="0" style="animation:fade .01s linear {delay:.2f}s forwards">❯</text>
-<text x="64" y="{y}" class="mono" font-size="15" fill="{t['termfg']}" clip-path="url(#c{i})">{e(s)}</text>''')
-            delay+=dur+.25; y+=30
-        elif k=='big':
-            out.append(f'<text x="40" y="{y+22}" class="serif fade" font-size="46" fill="{t["termfg"]}" style="animation-delay:{delay:.2f}s">{e(s)}</text>')
-            delay+=.4; y+=48
-        else:
-            out.append(f'<text x="40" y="{y}" class="mono fade" font-size="15" fill="#a19f99" style="animation-delay:{delay:.2f}s">{e(s)}</text>')
-            delay+=.35; y+=40
-    out.append(f'<text x="40" y="{y}" class="mono" font-size="15" fill="{t["acc2"]}" opacity="0" style="animation:fade .01s linear {delay:.2f}s forwards">❯</text><rect x="62" y="{y-14}" width="9" height="18" fill="{t["termfg"]}" opacity="0" style="animation:blink 1s step-end {delay:.2f}s infinite"/>')
-    H=y+36
-    b=f'''<rect x="0" y="0" width="1000" height="{H}" rx="12" fill="{t['term']}" stroke="{t['line']}"/>
-<circle cx="28" cy="24" r="6" fill="#ff5f57"/><circle cx="48" cy="24" r="6" fill="#febc2e"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
-<text x="500" y="29" text-anchor="middle" class="mono" font-size="13" fill="#a19f99">furkan@kokpit: ~</text>
-<line x1="0" y1="46" x2="1000" y2="46" stroke="#2a2a29"/>
-''' + "\n".join(out)
-    return svg(1000,H,t,b)
+    return svg(1000,250,t,b)
 
 def spark(x0,y0,w,h,vals,col,delay):
     m=max(vals) or 1; n=len(vals)
@@ -169,17 +132,91 @@ def anim_e(t):
                 out.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.1f}" fill="{t["acc"]}" fill-opacity="{op:.2f}" opacity="0" style="animation:fade .5s ease {dl:.2f}s forwards"/>')
     return svg(1000,220,t,"\n".join(out))
 
-def anim_f(t):
-    out=[f'<text x="40" y="46" class="serif" font-size="24" fill="{t["fg"]}">Yayın günlüğü</text><text x="210" y="46" class="mono" font-size="12" fill="{t["mute"]}">· furkankoseoglu.com/blog</text>',
-         f'<line x1="118" y1="70" x2="118" y2="{70+len(POSTS)*44}" stroke="{t["line"]}" stroke-dasharray="400" stroke-dashoffset="400" style="animation:draw 1.2s ease .2s forwards"/>']
-    for i,(dte,title) in enumerate(POSTS):
-        y=96+i*44; dl=.4+i*.25
-        out.append(f'''<g class="fade" style="animation-delay:{dl:.2f}s"><text x="40" y="{y}" class="mono" font-size="12" fill="{t['mute']}">{dte}</text>
-<circle cx="118" cy="{y-4}" r="{5 if i==0 else 3.5}" fill="{t['acc'] if i==0 else t['bg']}" stroke="{t['acc']}" stroke-width="1.6"{' style="animation:pulse 1.6s infinite"' if i==0 else ''}/>
-<text x="140" y="{y}" class="serif" font-size="19" fill="{t['fg']}">{e(title if len(title)<=78 else title[:76].rstrip()+"…")}</text>{f'<text x="958" y="{y}" text-anchor="end" class="mono" font-size="11" fill="{t["acc"]}">EN YENİ</text>' if i==0 else ''}</g>''')
-    return svg(1000,70+len(POSTS)*44+20,t,"\n".join(out))
+def nav_button(t, label):
+    w = int(len(label) * 8.2 + 56)
+    b = f'''<rect x="0.5" y="0.5" width="{w-1}" height="39" rx="6" fill="{t['panel']}" stroke="{t['line']}"/>
+<text x="18" y="25" class="mono" font-size="14" fill="{t['fg']}">{e(label)}</text>
+<text x="{w-18}" y="25" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="{t['acc']}">→</text>'''
+    return svg(w, 40, t, b).replace('<rect width="%d" height="40" rx="12" fill="%s"/>' % (w, t['bg']), '')
 
-for name,fn in [('header-a',header_a),('header-b',header_b),('header-c',header_c),('anim-d',anim_d),('anim-e',anim_e),('anim-f',anim_f)]:
+def post_row(t, i, dte, title):
+    title = title if len(title) <= 72 else title[:70].rstrip() + "…"
+    dl = .15 + i * .2
+    b = f'''<g class="fade" style="animation-delay:{dl:.2f}s">
+<rect x="0.5" y="0.5" width="999" height="63" rx="8" fill="{t['panel']}" stroke="{t['line']}"/>
+<text x="24" y="37" class="mono" font-size="13" fill="{t['mute']}">{dte}</text>
+<circle cx="104" cy="32" r="{5 if i == 0 else 4}" fill="{t['acc'] if i == 0 else t['panel']}" stroke="{t['acc']}" stroke-width="1.6"{' style="animation:pulse 1.6s infinite"' if i == 0 else ''}/>
+<text x="126" y="39" class="serif" font-size="21" fill="{t['fg']}">{e(title)}</text>
+{f'<text x="900" y="37" text-anchor="end" class="mono" font-size="11" letter-spacing="1" fill="{t["acc"]}">EN YENİ</text>' if i == 0 else ''}
+<text x="976" y="38" text-anchor="end" class="mono" font-size="14" fill="{t['acc']}" font-weight="700">Oku →</text></g>'''
+    return svg(1000, 64, t, b).replace(f'<rect width="1000" height="64" rx="12" fill="{t["bg"]}"/>', '')
+
+def repo_card(t, i, r):
+    desc = r['desc'] or 'Açıklama yok'
+    desc = desc if len(desc) <= 60 else desc[:58].rstrip() + "…"
+    owner, name = r['full'].split('/')
+    prs = f"{r['prs']} merge edilmiş PR" if r['prs'] else "katkı"
+    b = f'''<g class="fade" style="animation-delay:{.15 + i * .15:.2f}s">
+<rect x="0.5" y="0.5" width="489" height="119" rx="8" fill="{t['panel']}" stroke="{t['line']}"/>
+<text x="22" y="34" class="mono" font-size="12" fill="{t['mute']}">{e(owner)} /</text>
+<text x="22" y="62" class="serif" font-size="24" fill="{t['fg']}">{e(name)}</text>
+<text x="466" y="36" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="{t['acc']}">→</text>
+<text x="22" y="86" class="sans" font-size="13" fill="{t['mute']}">{e(desc)}</text>
+<text x="22" y="106" class="mono" font-size="12" fill="{t['fg']}"><tspan fill="{t['acc']}">★</tspan> {r['stars']}{('   ·   ' + e(r['lang'])) if r['lang'] else ''}   ·   <tspan fill="{t['acc']}">{prs}</tspan></text></g>'''
+    return svg(490, 120, t, b).replace(f'<rect width="490" height="120" rx="12" fill="{t["bg"]}"/>', '')
+
+def picture(path, alt, width=None):
+    w = f' width="{width}"' if width else ''
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{path}-dark.svg" />'
+            f'<source media="(prefers-color-scheme: light)" srcset="./assets/{path}-light.svg" />'
+            f'<img src="./assets/{path}-light.svg" alt="{e(alt)}"{w} /></picture>')
+
+def replace_block(readme, key, content):
+    import re
+    start, end = f'<!-- {key}:START -->', f'<!-- {key}:END -->'
+    return re.sub(re.escape(start) + r'[\s\S]*?' + re.escape(end), lambda m: f'{start}\n{content}\n{end}', readme)
+
+for name,fn in [('header-a',header_a),('header-c',header_c),('anim-d',anim_d),('anim-e',anim_e)]:
     for th in ('light','dark'):
         open(os.path.join(OUT,f'{name}-{th}.svg'),'w',encoding='utf-8').write(fn(TH[th]))
+
+def write(name, content):
+    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(content)
+
+# Menü düğmeleri
+NAV = [("blog", "Blog", "https://www.furkankoseoglu.com/blog"),
+       ("projeler", "Projeler", "https://www.furkankoseoglu.com/projects"),
+       ("podcast", "Podcast", "https://www.furkankoseoglu.com/podcast"),
+       ("hakkimda", "Hakkımda", "https://www.furkankoseoglu.com/about"),
+       ("linkedin", "LinkedIn", "https://www.linkedin.com/in/frknkoseoglu/"),
+       ("x", "X", "https://x.com/frknkoseoglu"),
+       ("eposta", "E-posta", "mailto:info@furkankoseoglu.com")]
+EXTRA = [("tum-yazilar", "Tüm yazılar")]
+for key, label in EXTRA + [(k, l) for k, l, _ in NAV]:
+    for th in ('light', 'dark'):
+        write(f'nav-{key}-{th}.svg', nav_button(TH[th], label))
+nav_md = '<p align="center">\n' + '\n'.join(f'  <a href="{url}">{picture("nav-" + key, label)}</a>' for key, label, url in NAV) + '\n</p>'
+
+# Blog satırları (her biri kendi yazısına bağlı)
+rows = []
+for i, (dte, title, link) in enumerate(POSTS):
+    for th in ('light', 'dark'):
+        write(f'post-{i+1}-{th}.svg', post_row(TH[th], i, dte, title))
+    rows.append(f'<a href="{e(link)}">{picture(f"post-{i+1}", title, "100%")}</a>')
+blog_md = ('<p align="center">\n' + '<br/>\n'.join(rows) + '\n</p>\n\n<p align="center">\n  <a href="https://www.furkankoseoglu.com/blog">' + picture('nav-tum-yazilar', 'Tüm yazılar') + '</a>\n</p>')
+
+# Katkıda bulunulan repolar
+cards = []
+for i, r in enumerate(CONTRIB[:8]):
+    for th in ('light', 'dark'):
+        write(f'repo-{i+1}-{th}.svg', repo_card(TH[th], i, r))
+    cards.append(f'<a href="https://github.com/{e(r["full"])}">{picture(f"repo-{i+1}", r["full"], "49%")}</a>')
+contrib_md = ('<p align="center">\n' + '\n'.join(cards) + '\n</p>') if cards else '_Henüz listelenecek açık kaynak katkı yok._'
+
+if README:
+    md = open(README, encoding='utf-8').read()
+    md = replace_block(md, 'NAV', nav_md)
+    md = replace_block(md, 'BLOG', blog_md)
+    md = replace_block(md, 'CONTRIBUTIONS', contrib_md)
+    open(README, 'w', encoding='utf-8').write(md)
 print('üretildi:', OUT)

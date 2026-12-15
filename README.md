@@ -1,21 +1,13 @@
 <p align="center">
-  <a href="https://www.furkankoseoglu.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/header-a-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/header-a-light.svg" />
     <img src="./assets/header-a-light.svg" alt="Furkan Köseoğlu — Software Engineer" width="100%" />
   </picture>
-  </a>
 </p>
 
-<p align="center">
-  <a href="https://www.furkankoseoglu.com"><img src="https://img.shields.io/badge/furkankoseoglu.com-1b1c19?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/Blog-a13f18?style=for-the-badge&logo=hashnode&logoColor=white" alt="Blog" /></a>
-  <a href="https://www.furkankoseoglu.com/podcast.xml"><img src="https://img.shields.io/badge/Podcast-d97746?style=for-the-badge&logo=podcastindex&logoColor=white" alt="Podcast" /></a>
-  <a href="https://www.linkedin.com/in/frknkoseoglu/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://x.com/frknkoseoglu"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-  <a href="mailto:info@furkankoseoglu.com"><img src="https://img.shields.io/badge/E--posta-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="E-posta" /></a>
-</p>
+<!-- NAV:START -->
+<!-- NAV:END -->
 
 ---
 
@@ -25,15 +17,8 @@
 
 - 🤖 Gerçek projelerde AI ajanlarıyla neyin işe yarayıp neyin takıldığını deneyip [blogda](https://www.furkankoseoglu.com/blog) yazıyorum.
 - 🏠 Evdeki sunucumda Docker servislerini, IoT cihazlarını ve ajanları tek bir kontrol merkezinden yönetiyorum.
-- 🎧 Yazılarımın sesli hâllerini [podcast akışında](https://www.furkankoseoglu.com/podcast.xml) yayınlıyorum.
+- 🎧 Yazılarımın sesli hâllerini [podcast sayfamda](https://www.furkankoseoglu.com/podcast) yayınlıyorum.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-b-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/header-b-light.svg" />
-    <img src="./assets/header-b-light.svg" alt="Terminal: whoami, odak alanları ve sayılar" width="100%" />
-  </picture>
-</p>
 
 ---
 
@@ -84,37 +69,14 @@
 ## 🤝 Katkıda Bulunduğum Repolar
 
 <!-- CONTRIBUTIONS:START -->
-| Repo | Açıklama | ⭐ | Merge edilen PR |
-| --- | --- | --- | --- |
-| [berkpekatik/MapControl](https://github.com/berkpekatik/MapControl) |  | 22 | [1](https://github.com/berkpekatik/MapControl/pulls?q=is%3Apr+is%3Amerged+author%3AFrknKoseoglu) |
 <!-- CONTRIBUTIONS:END -->
 
 ---
 
 ## ✍️ Son Blog Yazıları
 
-<p align="center">
-  <a href="https://www.furkankoseoglu.com/blog">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/anim-f-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/anim-f-light.svg" />
-    <img src="./assets/anim-f-light.svg" alt="Yayın günlüğü: son blog yazıları" width="100%" />
-  </picture>
-  </a>
-</p>
-
-<!-- BLOG-POST-LIST:START -->
-- [Sonunda Gerçekten Sildim: 260 Bin Satırlık Ajan Düzeneğini Sökmek](https://www.furkankoseoglu.com/blog/sonunda-gercekten-sildim-ajan-duzenegini-sokmek)
-- [Kokpit: Ev Sunucumu, IoT Cihazlarımı, Docker Servislerimi ve Ajanlarımı Yönettiğim Kontrol Merkezi](https://www.furkankoseoglu.com/blog/kokpit-ev-sunucumu-iot-cihazlarimi-docker-servislerimi-ve-ajanlarimi-yonettigim-kontrol-merkezi)
-- [AI Ajanları Gelişirken Ben Hâlâ Onlar İçin Altyapı Geliştiriyordum](https://www.furkankoseoglu.com/blog/ai-ajanlari-gelisirken-ben-hl-onlar-icin-altyapi-gelistiriyordum)
-- [AI Ajanlarına Aynı İşi Her Seferinde Yeniden Yaptırmayı Bıraktım](https://www.furkankoseoglu.com/blog/ai-ajanlarina-ayni-isi-her-seferinde-yeniden-yaptirmayi-biraktim)
-- [AI Coding Agentlarla Çalışırken Git Worktree'leri Neden Standartlaştırdım?](https://www.furkankoseoglu.com/blog/ai-coding-agentlarla-calisirken-git-worktreeleri-neden-standartlastirdim)
-<!-- BLOG-POST-LIST:END -->
-
-<p>
-  <a href="https://www.furkankoseoglu.com/blog"><img src="https://img.shields.io/badge/T%C3%BCm%20yaz%C4%B1lar-a13f18?style=flat-square&logo=readdotcv&logoColor=white" alt="Tüm yazılar" /></a>
-  <a href="https://www.furkankoseoglu.com/feed.xml"><img src="https://img.shields.io/badge/RSS-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
-</p>
+<!-- BLOG:START -->
+<!-- BLOG:END -->
 
 ---
 
@@ -163,4 +125,3 @@
   </picture>
 </p>
 
-<p align="center"><sub>Görseller her gün GitHub Actions ile yeniden üretilir.</sub></p>

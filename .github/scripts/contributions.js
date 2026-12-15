@@ -1,8 +1,8 @@
-// README'deki "Katkıda Bulunduğum Repolar" bölümünü günceller.
+// Katkıda bulunulan repoları toplar ve JSON olarak yazar (cards.py okur).
 // Kaynak: başkalarına ait repolarda merge edilmiş PR'lar + GitHub'ın "contributed to" listesi.
 const fs = require('fs');
 
-module.exports = async ({ github, context }) => {
+module.exports = async ({ github, context, outFile }) => {
   const login = context.repo.owner;
   const repos = new Map();
   const add = (full, data) => {
@@ -47,23 +47,6 @@ module.exports = async ({ github, context }) => {
   }
   rows.sort((a, b) => b.prs - a.prs || b.stars - a.stars);
 
-  const esc = (s) => s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
-  let out;
-  if (rows.length === 0) {
-    out = '_Henüz listelenecek açık kaynak katkı yok._';
-  } else {
-    out = '| Repo | Açıklama | ⭐ | Merge edilen PR |\n| --- | --- | --- | --- |\n' +
-      rows.slice(0, 15).map((r) =>
-        `| [${r.full}](https://github.com/${r.full}) | ${esc(r.desc)} | ${r.stars} | ` +
-        (r.prs ? `[${r.prs}](https://github.com/${r.full}/pulls?q=is%3Apr+is%3Amerged+author%3A${login})` : '-') + ' |'
-      ).join('\n');
-  }
-
-  const file = 'README.md';
-  const readme = fs.readFileSync(file, 'utf8');
-  const start = '<!-- CONTRIBUTIONS:START -->';
-  const end = '<!-- CONTRIBUTIONS:END -->';
-  const next = readme.replace(new RegExp(`${start}[\\s\\S]*?${end}`), `${start}\n${out}\n${end}`);
-  fs.writeFileSync(file, next);
+  fs.writeFileSync(outFile, JSON.stringify(rows.slice(0, 8), null, 1));
   return rows.length;
 };
