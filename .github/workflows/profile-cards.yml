@@ -1,0 +1,52 @@
+name: Profil görsellerini ve README bloklarını üret
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # her gün 03:30 (TR): katkılar, blog yazıları, repolar
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: [".github/workflows/profile-cards.yml", ".github/scripts/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-commit
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Katkı verisini al
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const r = await github.graphql(`query($login:String!){ user(login:$login){
+              contributionsCollection { contributionCalendar { totalContributions
+                weeks { contributionDays { date contributionCount } } } } } }`,
+              { login: context.repo.owner });
+            fs.writeFileSync('/tmp/data.json', JSON.stringify(r));
+      - name: Katkıda bulunulan repoları al
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = require('./.github/scripts/contributions.js');
+            const n = await run({ github, context, outFile: '/tmp/contrib.json' });
+            core.info(`${n} repo bulundu`);
+      - name: Blog akışını al
+        run: curl -fsSL --retry 3 https://www.furkankoseoglu.com/feed.xml -o /tmp/feed.xml
+      - name: Görselleri üret
+        run: python3 .github/scripts/cards.py /tmp/data.json /tmp/feed.xml /tmp/contrib.json assets README.md
+      - name: Değişiklik varsa commit et
+        run: |
+          git add -A assets README.md
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: profil görsellerini güncelle"
+          git pull --rebase
+          git push

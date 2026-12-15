@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="121" height="40" viewBox="0 0 121 40" role="img">
+<style>
+.serif{font-family:Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif} .mono{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace} .sans{font-family:Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif}
+.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+</style>
+
+<rect x="0.5" y="0.5" width="120" height="39" rx="6" fill="#f5f3ee" stroke="#e4e2dd"/>
+<text x="18" y="25" class="mono" font-size="14" fill="#1b1c19">Projeler</text>
+<text x="103" y="25" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#a13f18">→</text>
+</svg>

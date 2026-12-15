@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img">
+<style>
+.serif{font-family:Newsreader, 'Iowan Old Style', Georgia, 'Times New Roman', serif} .mono{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace} .sans{font-family:Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif}
+.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+</style>
+<rect width="1000" height="250" rx="12" fill="#131312"/>
+
+<g class="fade" style="animation-delay:.1s">
+  <circle cx="48" cy="56" r="4" fill="#d97746" style="animation:pulse 2s ease-in-out infinite"/>
+  <text x="62" y="61" class="mono" font-size="13" letter-spacing="1.5" fill="#d97746" font-weight="600">SOFTWARE ENGINEER</text>
+  <text x="952" y="61" text-anchor="end" class="mono" font-size="13" fill="#a19f99">İstanbul / Remote</text>
+</g>
+<clipPath id="reveal"><rect x="0" y="0" width="0" height="300"><animate attributeName="width" from="0" to="1000" begin=".4s" dur="1.4s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect></clipPath>
+<text x="44" y="150" class="serif" font-size="76" fill="#e5e2e0" letter-spacing="-1.5" clip-path="url(#reveal)">Furkan Köseoğlu</text>
+<line x1="48" y1="178" x2="952" y2="178" stroke="#353533" stroke-width="1" stroke-dasharray="904" stroke-dashoffset="904" style="animation:draw 1.2s ease 1.2s forwards"/>
+<g class="fade" style="animation-delay:1.7s">
+  <text x="48" y="222" class="serif" font-size="27" font-style="italic" fill="#d97746">Yapay zekâyla yazılım geliştirmenin yollarını keşfediyorum.<tspan dx="6" font-style="normal" font-weight="300" style="animation:blink 1s step-end infinite 2.5s">|</tspan></text>
+</g>
+</svg>
