@@ -11,9 +11,9 @@
 
 <g class="fade" style="animation-delay:0.15s">
 <rect x="0.5" y="0.5" width="999" height="63" rx="8" fill="#1c1c1a" stroke="#353533"/>
-<text x="24" y="37" class="mono" font-size="13" fill="#a19f99">11 Ara</text>
+<text x="24" y="37" class="mono" font-size="13" fill="#a19f99">17 Ara</text>
 <circle cx="104" cy="32" r="5" fill="#d97746" stroke="#d97746" stroke-width="1.6" style="animation:pulse 1.6s infinite"/>
-<text x="126" y="39" class="serif" font-size="21" fill="#e5e2e0">Sonunda Gerçekten Sildim: 260 Bin Satırlık Ajan Düzeneğini Sökmek</text>
+<text x="126" y="39" class="serif" font-size="21" fill="#e5e2e0">Sapla: Herkesin Aynı Göründüğü Bir Bahçede Birini Avlamak</text>
 <text x="900" y="37" text-anchor="end" class="mono" font-size="11" letter-spacing="1" fill="#d97746">EN YENİ</text>
 <text x="976" y="38" text-anchor="end" class="mono" font-size="14" fill="#d97746" font-weight="700">Oku →</text></g>
 </svg>
